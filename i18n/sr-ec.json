@@ -30,7 +30,7 @@
 	"srf-paramdesc-graphname": "Одређивање наслова графа",
 	"srf-paramdesc-graphsize": "Одређивање величине графа у пикселима",
 	"srf-paramdesc-graphlegend": "Одређивање да ли ће се легенда графа приказати",
-	"srf-paramdesc-graphlabel": "Одређивање величине фонта у пикселима",
+	"srf-paramdesc-graphlabel": "Одређивање наслова граф",
 	"srf-paramdesc-rankdir": "Одређивање смера стрелица",
 	"srf-paramdesc-graphlink": "Одређивање да ли ће ноде водити до својих вики страница",
 	"srf-paramdesc-graphcolor": "Одређивање боје графа",
