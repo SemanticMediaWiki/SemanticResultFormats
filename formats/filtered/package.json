@@ -27,7 +27,7 @@
     "gulp-concat": "^2.6.1",
     "gulp-plumber": "^1.2.1",
     "gulp-replace": "^0.6.1",
-    "gulp-sourcemaps": "^2.4.1",
+    "gulp-sourcemaps": "^3.0.0",
     "gulp-uglify": "^2.1.2",
     "ion-rangeslider": "^2.2.0",
     "leaflet": "^1.9.4",
