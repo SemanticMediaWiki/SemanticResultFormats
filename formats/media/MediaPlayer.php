@@ -7,6 +7,7 @@ use FormatJson;
 use MediaWiki\Html\Html;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\Title;
+use SMW\DIWikiPage;
 use SMW\Query\QueryResult;
 use SMW\Query\Result\ResultArray;
 use SMW\Query\ResultPrinters\ResultPrinter;
@@ -161,7 +162,8 @@ class MediaPlayer extends ResultPrinter {
 						// Printouts with an empty label (e.g. "?Title=") have always been
 						// treated as the subject, whose text is used as the title
 						$subjectText = $dataValue->getWikiValue();
-					} elseif ( $type === SMWDataItem::TYPE_WIKIPAGE && $dataItem->getTitle() instanceof Title
+					} elseif ( $type === SMWDataItem::TYPE_WIKIPAGE && $dataItem instanceof DIWikiPage
+						&& $dataItem->getTitle() instanceof Title
 						&& $dataItem->getTitle()->getNamespace() === NS_FILE ) {
 						if ( $propertyLabel === 'poster' ) {
 							$file = $this->findFile( $dataItem->getTitle() );
@@ -176,11 +178,13 @@ class MediaPlayer extends ResultPrinter {
 							}
 						}
 					} elseif ( $type === SMWDataItem::TYPE_URI ) {
+						// @phan-suppress-next-line PhanUndeclaredMethod the data item of a URI value is a DIUri
+						$uri = $dataItem->getURI();
 						if ( $propertyLabel === 'poster' ) {
-							$poster = $dataItem->getURI();
+							$poster = $uri;
 							continue;
 						}
-						$source = $this->getUriSource( $dataItem->getURI() );
+						$source = $this->getUriSource( $uri );
 						if ( $source !== null ) {
 							$sources[$source['src']] = $source;
 							$mediaType ??= $source['mediaType'];
