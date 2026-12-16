@@ -43,7 +43,7 @@
 	"srf-ui-common-label-parameters": "پارامترها",
 	"srf-ui-common-label-query": "پرسمان",
 	"srf-ui-common-label-paneview": "نمای تکه‌ای",
-	"srf-ui-common-label-daterange": "بازه زمانی",
+	"srf-ui-common-label-daterange": "بازهٔ زمانی",
 	"srf-ui-widgets-label-parameter-limit": "پارامتر محدودیت",
 	"srf-error-option-mix": "گزینه ($1) در دسترس نیست",
 	"srf-warn-empy-chart": "چارت با گراف به علت کمبود داده خالی است",
@@ -161,5 +161,5 @@
 	"srf-ui-mediaplayer-label-shuffle-off": "غیرفعال کردن تصادفی",
 	"srf-ui-mediaplayer-label-repeat": "تکرار",
 	"srf-ui-mediaplayer-label-repeat-off": "خاموش کردن تکرار",
-	"srf-ui-mediaplayer-label-full-screen": "تمام صفحه"
+	"srf-ui-mediaplayer-label-full-screen": "تمام‌صفحه"
 }
