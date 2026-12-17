@@ -14,8 +14,13 @@ Released on November 25, 2026.
 * Updated the jQuery type definitions used to build the `filtered` format from jQuery 2 to jQuery 3, which the build already ran against; the delivered bundle is unchanged (by [gesinn.it](https://gesinn.it))
 * Updated the npm development dependencies of the extension and of the `filtered` format to fix known vulnerabilities in the build and test tooling; the delivered bundle is unchanged (by [gesinn.it](https://gesinn.it))
 
+### Breaking Changes
+
+* The `media` format no longer bundles jPlayer, which is unmaintained and broke on recent MediaWiki versions ([822](https://github.com/SemanticMediaWiki/SemanticResultFormats/issues/822)). It now renders native HTML5 `<audio>`/`<video>` elements with a dependency free playlist (previous/next, shuffle, repeat). The `theme` parameter only adds a CSS class and the `inspector` parameter has no effect anymore; the `ext.jquery.jplayer*` and `ext.srf.template.jplayer` ResourceLoader modules were removed
+
 ### Bug Fixes
 
+* Fixed the `media` format showing an empty box on recent MediaWiki versions ([822](https://github.com/SemanticMediaWiki/SemanticResultFormats/issues/822))
 * Fixed the number filter of the `filtered` format showing the date format of a date printout (e.g. `-F[Y]`) as the caption of its slider; a caption set with `number filter label` is still shown (by [gesinn.it](https://gesinn.it))
 * Fixed the number filter of the `filtered` format adding a `false` value for a date that has no year number, which broke the range of the slider (by [gesinn.it](https://gesinn.it))
 * Fixed the search panes of the `datatables` format using the value of the previous row for a property-valued printout, which selected the wrong rows (by [gesinn.it](https://gesinn.it))
