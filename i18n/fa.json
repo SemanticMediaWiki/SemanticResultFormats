@@ -65,7 +65,7 @@
 	"srf_printername_average": "میانگین اعداد",
 	"srf_printername_max": "بیشترین عدد",
 	"srf_printername_min": "کمترین عدد",
-	"srf_paramdesc_limit": "حداکثر صفحاتی که پرسمان شوند",
+	"srf_paramdesc_limit": "حداکثر صفحه‌هایی که برگردانده می‌شود.",
 	"srf_printername_product": "حاصل‌ضرب اعداد",
 	"srf_printername_median": "میانهٔ اعداد",
 	"srf-paramdesc-default": "دادهٔ پیش‌فرضی که در هنگام عدم وجود نتایج عددی نمایش داده می‌شود",
