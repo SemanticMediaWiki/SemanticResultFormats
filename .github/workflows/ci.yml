@@ -101,10 +101,6 @@ jobs:
         run: make ci-coverage
         if: matrix.coverage == true
 
-      - name: Run Phan static analysis
-        run: make install composer-phan
-        if: matrix.coverage == true
-
       - name: Upload code coverage
         uses: codecov/codecov-action@v7
         with:
@@ -114,4 +110,8 @@ jobs:
           # repo root. Using the correct paths ensures Codecov applies the
           # codecov.yml path fixes and resolves PHP paths correctly.
           files: build/coverage/php/coverage.xml,build/coverage/js/clover.xml
+        if: matrix.coverage == true
+
+      - name: Run Phan static analysis
+        run: make composer-phan
         if: matrix.coverage == true
