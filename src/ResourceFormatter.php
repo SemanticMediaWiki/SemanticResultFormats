@@ -2,6 +2,9 @@
 
 namespace SRF;
 
+use MediaWiki\Html\Html;
+use MediaWiki\ResourceLoader\ResourceLoader;
+use RequestContext;
 use SMW\Query\PrintRequest;
 use SMW\Query\QueryResult;
 use SMWOutputs as ResourceManager;
@@ -62,7 +65,10 @@ class ResourceFormatter {
 	public static function encode( $id, $data ) {
 		ResourceManager::requireHeadItem(
 			$id,
-			SRFUtils::makeVariablesScript( [ $id => json_encode( $data ) ] )
+			ResourceLoader::makeInlineScript(
+				Html::encodeJsCall( 'mw.config.set', [ [ $id => json_encode( $data ) ] ] ),
+				RequestContext::getMain()->getOutput()->getCSP()->getNonce()
+			)
 		);
 	}
 
