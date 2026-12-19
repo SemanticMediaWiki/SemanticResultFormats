@@ -62,7 +62,7 @@ final class SRFUtils {
 	 * @return string|WrappedString HTML
 	 */
 	public static function makeVariablesScript( $data, $nonce = null ) {
-		$script = MediaWiki\ResourceLoader\ResourceLoader::makeConfigSetScript( $data );
+		$script = Html::encodeJsCall( 'mw.config.set', [ $data ] );
 		if ( $nonce === null ) {
 			$nonce = RequestContext::getMain()->getOutput()->getCSP()->getNonce();
 		}
