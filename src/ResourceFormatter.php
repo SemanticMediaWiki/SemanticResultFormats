@@ -2,6 +2,7 @@
 
 namespace SRF;
 
+use MediaWiki\Html\Html;
 use MediaWiki\ResourceLoader\ResourceLoader;
 use RequestContext;
 use SMW\Query\PrintRequest;
@@ -65,11 +66,7 @@ class ResourceFormatter {
 		ResourceManager::requireHeadItem(
 			$id,
 			ResourceLoader::makeInlineScript(
-				ResourceLoader::makeConfigSetScript(
-					[
-						$id => json_encode( $data )
-					]
-				),
+				Html::encodeJsCall( 'mw.config.set', [ [ $id => json_encode( $data ) ] ] ),
 				RequestContext::getMain()->getOutput()->getCSP()->getNonce()
 			)
 		);
