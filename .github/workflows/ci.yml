@@ -71,6 +71,15 @@ jobs:
             database_image: "mariadb:12.3"
             coverage: false
             experimental: false
+          - mediawiki_version: '1.47'
+            php_version: 8.5
+            mm_version: 6.0.1
+            phpspreadsheet_version: '^5.6'
+            smw_version: 7.4.1
+            database_type: mysql
+            database_image: "mariadb:12.3"
+            coverage: false
+            experimental: true
 
     env:
       MW_VERSION: ${{ matrix.mediawiki_version }}
