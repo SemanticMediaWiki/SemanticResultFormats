@@ -385,7 +385,9 @@
 	"srf-paramdesc-prolog-fileformat": "پیش گو فائل کیتے بݨایا ونڄݨ آلا فارمیٹ۔ اجازت قدراں: pl، pro۔ طے شدہ: pl",
 	"srf-paramdesc-prolog-pname": "بݨائے ڳئے پیش گو دا ناں۔ طے شدہ: predicate",
 	"srf-paramdesc-prolog-navalue": "گم ڈیٹا کیتے قدر۔ طے شدہ: 'NA'",
+	"srf-prolog-link": "پریڈیکیٹس",
 	"srf-printername-dataframe": "R ڈیٹا فریم",
 	"srf-paramdesc-dataframe-filename": "بݨائے ڳئے ڈیٹا فریم دے ڈاؤن لوڈ کیتے فائل ناں",
-	"srf-paramdesc-dataframe-fileformat": "ڈیٹا فریم کیتے بݨایا ونڄݨ آلا فارمیٹ۔ اجازت قدراں: R۔"
+	"srf-paramdesc-dataframe-fileformat": "ڈیٹا فریم کیتے بݨایا ونڄݨ آلا فارمیٹ۔ اجازت قدراں: R۔",
+	"srf-dataframe-link": "ڈیٹا فریم"
 }
