@@ -140,6 +140,7 @@ function smwMakeTimeline( div ) {
 			width: '100%',
 			intervalUnit: Timeline.DateTime.MONTH,
 			intervalPixels: 100,
+			date: position,
 			theme: theme
 		} );
 	}
