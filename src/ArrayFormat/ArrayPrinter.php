@@ -280,8 +280,9 @@ class ArrayPrinter extends ResultPrinter {
 		}
 
 		$frame = $parser->getPreprocessor()->newCustomFrame( $params );
-		$content = $article->getContent( \Revision::RAW )->getNativeData();
-		$text = $parser->preprocessToDom( $content, \Parser::PTD_FOR_INCLUSION );
+		$content = $article->getContent( \MediaWiki\Revision\RevisionRecord::RAW );
+		$text = $content instanceof \MediaWiki\Content\TextContent ? $content->getText() : '';
+		$text = $parser->preprocessToDom( $text, \Parser::PTD_FOR_INCLUSION );
 		$text = trim( $frame->expand( $text ) );
 
 		return $text;
