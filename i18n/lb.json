@@ -60,6 +60,7 @@
 	"srf_paramdesc_barnumbersaxislabel": "D'Etiquette fir d'Achs vun den Zuelen",
 	"srf-paramdesc-minvalue": "De klengste Wäert,deen op der Y-Achs gewise soll ginn",
 	"srf-paramdesc-charttext": "Textbeschreiwung vum Diagramm",
+	"srf-paramdesc-chartclass": "Zousätzlech CSS-Klass",
 	"srf-ui-gridview-label-chart-tab": "Diagramm",
 	"srf-ui-gridview-label-data-tab": "Donnéeën",
 	"srf-ui-gridview-label-info-tab": "Informatiounen",
