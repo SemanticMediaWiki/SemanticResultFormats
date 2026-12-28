@@ -149,6 +149,7 @@
 	"srf-ui-eventcalendar-label-allday": "همه روز",
 	"srf-ui-eventcalendar-label-update-error": "روزآمدسازی تقویم رویدادها با شکست مواجه شد.",
 	"srf-paramdesc-unit": "واحد",
+	"srf-paramdesc-min": "کمینه یا مقدار آستانه",
 	"srf-ui-mediaplayer-label-previous": "قبلی",
 	"srf-ui-mediaplayer-label-play": "پخش",
 	"srf-ui-mediaplayer-label-pause": "مکث",
