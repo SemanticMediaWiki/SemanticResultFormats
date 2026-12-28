@@ -22,7 +22,7 @@
     "@types/qunit": "^1.16.31",
     "@types/select2": "^4.0.47",
     "browserify": "^16.2.3",
-    "gulp": "^4.0.0",
+    "gulp": "^5.0.1",
     "gulp-cli": "^2.0.1",
     "gulp-concat": "^2.6.1",
     "gulp-plumber": "^1.2.1",
