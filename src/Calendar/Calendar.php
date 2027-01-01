@@ -4,7 +4,7 @@ declare( strict_types=1 );
 
 namespace SRF\Calendar;
 
-use Linker;
+use MediaWiki\Linker\Linker;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\Title;
 use RequestContext;
