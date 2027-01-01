@@ -208,15 +208,9 @@ QUnit.module( 'ext.srf.timeline', {
 		} );
 	} );
 
-	// BUG: when no smwtlband marker is present, smwMakeTimeline()'s "default
-	// band" branch (ext.srf.timeline.js ~line 138) builds the band without a
-	// `date` option, so a smwtlposition marker is silently ignored whenever
-	// timelinebands isn't set. The band-present case above shows `date` is
-	// honored there, confirming this is a real gap rather than documented
-	// behavior. Filed as https://github.com/SemanticMediaWiki/SemanticResultFormats/issues/1114;
-	// this test pins today's behavior only so the suite doesn't fail until
-	// the production code is fixed.
-	QUnit.test( 'BUG: ignores the smwtlposition marker when no smwtlband is present (only the default band exists)', ( assert ) => {
+	// Regression test for #1114: when no smwtlband marker is present, the
+	// "default band" branch must also honor the smwtlposition marker.
+	QUnit.test( 'uses the smwtlposition marker as the initial position for the default band when no smwtlband is present', ( assert ) => {
 		const done = assert.async();
 		buildTimelineContext(
 			'<span class="smwtlposition" style="display:none;">1970-01-01T00:00:00Z</span>'
@@ -226,8 +220,8 @@ QUnit.module( 'ext.srf.timeline', {
 			const bandInfos = global.Timeline.create.firstCall.args[ 1 ];
 			assert.strictEqual(
 				bandInfos[ 0 ].date,
-				undefined,
-				'the default band has no date option, so the smwtlposition marker has no effect here'
+				'1970-01-01T00:00:00Z',
+				'the parsed smwtlposition value was used as the default band date'
 			);
 			done();
 		} );

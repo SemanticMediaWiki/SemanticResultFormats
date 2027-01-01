@@ -1,0 +1,37 @@
+{
+  "decision": "fix",
+  "skip_kind": "environment",
+  "reason": "The fix (date: position in the default-band branch) is verified: the regression test fails on base with 'actual  : undefined' and passes on the fix, run with Bun because Node 20 here cannot load the jsdom dependency.",
+  "change": "fix",
+  "test_file": "tests/node-qunit/ext.srf.timeline.test.js",
+  "test_cmd": "env NODE_PATH=formats/filtered/node_modules bun node_modules/.bin/qunit --require ./tests/node-qunit/setup.js tests/node-qunit/ext.srf.timeline.test.js --filter \"default band when no smwtlband is present\"",
+  "failure_pattern": "[Aa]ctual\\s*: undefined",
+  "commit_message": "Honor smwtlposition in the timeline default band",
+  "pr_title": "Timeline: apply smwtlposition when no timelinebands are set",
+  "ci_verified": false,
+  "checks": [
+    {
+      "command": "npx eslint formats/timeline/resources/ext.srf.timeline.js tests/node-qunit/ext.srf.timeline.test.js",
+      "exit_code": 0,
+      "summary": "✖ 2 problems (0 errors, 2 warnings)",
+      "expected_failure": false
+    },
+    {
+      "command": "env NODE_PATH=formats/filtered/node_modules bun node_modules/.bin/qunit --require ./tests/node-qunit/setup.js tests/node-qunit/ext.srf.timeline.test.js --filter \"default band when no smwtlband is present\"",
+      "exit_code": 0,
+      "summary": "# fail 0",
+      "expected_failure": false
+    },
+    {
+      "command": "env NODE_PATH=formats/filtered/node_modules bun node_modules/.bin/qunit --require ./tests/node-qunit/setup.js tests/node-qunit/ext.srf.timeline.test.js --filter \"default band when no smwtlband is present\"",
+      "exit_code": 1,
+      "summary": "# fail 1 (with the date: position line removed from production code; actual  : undefined, expected: \"1970-01-01T00:00:00Z\")",
+      "expected_failure": true
+    }
+  ],
+  "pr_body": "## Problem\n\nIn `formats/timeline/resources/ext.srf.timeline.js`, `smwMakeTimeline()` creates the bands with `date: position` whenever `smwtlband` markers are present, so a `smwtlposition` marker (the `timelineposition` format parameter) is honored. The default-band fallback used when no `timelinebands` is configured does not pass `date`, so the timeline ignores the requested position and opens at today's date.\n\nSteps to reproduce: `{{#ask: ... |format=timeline |timelineposition=1970-01-01T00:00:00Z}}` without `timelinebands`.\n\n## Change\n\n- Pass `date: position` to the default band's `Timeline.createBandInfo()` call, consistent with the `bandcount > 0` branches.\n- The node-qunit test that pinned the buggy behaviour now asserts the marker is applied and is named as a regression test for this issue. It previously asserted `date` was `undefined`.\n\n## Testing\n\n- `npx eslint formats/timeline/resources/ext.srf.timeline.js tests/node-qunit/ext.srf.timeline.test.js`: 0 errors, 2 pre-existing `max-len` warnings.\n- `env NODE_PATH=formats/filtered/node_modules bun node_modules/.bin/qunit --require ./tests/node-qunit/setup.js tests/node-qunit/ext.srf.timeline.test.js --filter \"default band when no smwtlband is present\"`: passes with the fix (`# fail 0`). With the `date: position` line removed from the production code, the same command fails with `actual  : undefined` (`# fail 1`), so the test guards the fix.\n\nThe project's own runner (`npx qunit` under Node) was not used locally: Node 20 cannot load the jsdom dependency here, so Bun runs the same qunit and jsdom setup. CI on Node is not verified by this run.\n\nCloses #1114",
+  "other_defect": {
+    "title": "",
+    "body": ""
+  }
+}
