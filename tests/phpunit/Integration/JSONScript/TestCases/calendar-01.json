@@ -17,6 +17,10 @@
 		{
 			"page": "Test/Calendar01/Q.1",
 			"contents": "{{#ask: [[Category:SRFCalendar01]] |?Has SRFCalendar01 date |format=calendar }}"
+		},
+		{
+			"page": "Test/Calendar01/Q.2",
+			"contents": "{{#ask: [[Category:SRFCalendar01]] |?Has SRFCalendar01 date |format=calendar |startmonth=1 |startyear=1970 }}"
 		}
 	],
 	"tests": [
@@ -28,6 +32,17 @@
 				"to-contain": [
 					"navigation_table",
 					"month_calendar"
+				]
+			}
+		},
+		{
+			"type": "parser",
+			"about": "#1 events in the month shown link to their pages",
+			"subject": "Test/Calendar01/Q.2",
+			"assert-output": {
+				"to-contain": [
+					">Example/Calendar01/1</a>",
+					">Example/Calendar01/2</a>"
 				]
 			}
 		}
