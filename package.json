@@ -9,7 +9,7 @@
     "copy-files-from-to": "^4.0.1",
     "eslint": "^8.57.1",
     "eslint-config-wikimedia": "^0.33.1",
-    "jquery": "^3.7.1",
+    "jquery": "^4.1.0",
     "jquery-ui": "^1.14.2",
     "jsdom": "^31.0.1",
     "moment": "^2.30.1",
